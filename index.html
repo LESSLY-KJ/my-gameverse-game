@@ -490,7 +490,7 @@ if(gloom>.02&&!boss){const y=Math.max(top+56,H*.36),f=W<650?.8:1;ctx.save();ctx.
 if(!boss&&player.y<GOAL+4000&&player.y>GOAL+2000)say('Wormhole: a theory, never observed',top+30,'#c9a6ff');
 if(boss){say(player.tip>0?(coarse?'CONTROLS CHANGED: ◀▶ strafe · ▲▼ range':'CONTROLS CHANGED: A/D strafe · W/S range'):'FINAL FIGHT: keep firing and dodge',W<700?top:28,player.tip>0?'#ffd45a':'#ff8b9b');const bw=Math.min(360,W-60);ctx.fillStyle='#300a12';ctx.fillRect(W/2-bw/2,W<700?top+14:42,bw,8);ctx.fillStyle='#ff3b4e';ctx.fillRect(W/2-bw/2,W<700?top+14:42,bw*clamp(boss.hp/boss.max,0,1),8)}
 else{if(elapsed<6||player.bossDead)say(player.bossDead?'Mothership destroyed. Fly into the wormhole!':'Mission: reach the wormhole and send the message',top,'#eaffff')}
-for(const o of planets){const gap=Math.hypot(o.x-player.x,o.y-player.y)-o.r;if(gap<480&&o.y<player.y+120){bad=gap<90;say(bad?'TOO CLOSE to '+o.name+'! Check your map':o.name+' nearby · follow the green path on the map',top+(boss?48:30),bad?'#ff5d6e':'#63ffa8');break}}}
+for(const o of planets){const gap=Math.hypot(o.x-player.x,o.y-player.y)-o.r;if(gap<480&&o.y<player.y+120){const bad=gap<90;say(bad?'TOO CLOSE to '+o.name+'! Check your map':o.name+' nearby · follow the green path on the map',top+(boss?48:30),bad?'#ff5d6e':'#63ffa8');break}}}
 
 // Layered explosion: crack, deep thump, rolling rumble and crackle
 let comp=null,lastBlast=0;const loud=()=>{if(!comp){comp=audio.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=8;comp.connect(audio.destination)}return comp};
