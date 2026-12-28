@@ -18,15 +18,15 @@ Humanity receives a repeating signal from beyond our Solar System. Carry the mes
 - **Difficulty Modes & Double-Puzzle Repairs:**
   - **Easy** — `2` repairs (`2` different repair puzzles each), `1×` score
   - **Medium** — `1` repair (`2` different repair puzzles), `1.5×` score
-  - **Hard** — `0` repairs (straight elimination), `2×` score
+  - **Hard** — `1` repair (`2` different repair puzzles, `50%` health recovery), `2×` score
 - **5 Repair Mini-Games:** Wire repair, Reboot sequence, Fuel line routing, Antenna wave tuning, and Engine calibration.
 - **Desktop & Mobile Support:** Responsive HUD, desktop corner keycap dock, touch controls with speed-lock, auto-pause on tab switch, and per-difficulty best score & fastest time tracking.
 
 ## Controls
 | Action | Desktop | Mobile |
 |---|---|---|
-| Thrust / Brake | `W` / `S` (or `↑` / `↓`) | `▲` / `▼` *(hold `▲` 3s to lock speed)* |
-| Steer | `A` / `D` (or `←` / `→`) | `◀` / `▶` |
+| Thrust / Brake | `W` / `S` (or `↑` / `↓`) | Joystick *(hold forward 1.5s or tap lock icon to lock speed)* |
+| Steer | `A` / `D` (or `←` / `→`) | Joystick |
 | Strafe | `Q` / `E` | — |
 | Shoot (auto-aim) | Click / `J` / `F` | `HIT` |
 | Power Shot | `Space` / `Shift` | `POWER SHOT` |
