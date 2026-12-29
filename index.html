@@ -1303,20 +1303,21 @@ function makeEnemy(e){
   }
   else if(e.type==='splitter'||e.type==='mini'){
     add3('oct','h',0,0,0,.6,.6,.6);
-    for(const a of [X/2,-X/2,X*1.5,-X*1.5])add3('box','t',Math.cos(a)*.68,0,Math.sin(a)*.68,.55,.16,.2,0,-a,.35);
+    if(!small)for(const a of [X/2,-X/2,X*1.5,-X*1.5])add3('box','t',Math.cos(a)*.68,0,Math.sin(a)*.68,.55,.16,.2,0,-a,.35);
     ringAt('c',0,0,0,.78);
-    add3('oct','c',.45,0,0,.2,.2,.2)
+    if(!small||e.type==='splitter')add3('oct','c',.45,0,0,.2,.2,.2)
   }
   else{
     const L=e.type==='dart'?1.35:1,m=e.type==='dart'?'v':'c';
     add3('cone','h',.1,0,0,1.9*L,.34,.6);
-    for(const k of [-1,1]){
+    if(!small)for(const k of [-1,1]){
       add3('box','t',-.45,0,k*.55,.75,.08,.55,0,-k*.45,0);
       add3('cyl',m,-.9,0,k*.22,.16,.1,.1)
     }
     add3('box',m,.45,.17,0,.14,.09,.42)
   }
-  g.add(glow(e.color,R*(e.type==='boss'?2.3:2.6),e.type==='boss'?.14:.18));
+  const gw=(!small||e.type==='boss'||e.type==='warden')?glow(e.color,R*(e.type==='boss'?2.3:e.type==='warden'?2.1:1.9),e.type==='boss'?.14:.15):null;
+  if(gw)g.add(gw);
   const bar=new T.Group(),w=e.r*2.6;
   part(bar,plane,barBg).scale.set(w,4,1);
   const fill=part(bar,plane,basic(e.color,{depthTest:false}),0,0,.1);
@@ -1324,7 +1325,7 @@ function makeEnemy(e){
   bar.position.y=e.r*2+8;
   g.add(bar);
   bar.visible=false;
-  g.userData={body,parts,spin,bar,fill,w,free:()=>fill.material.dispose()};
+  g.userData={body,parts,spin,bar,fill,w,free:()=>{fill.material.dispose();gw?.material.dispose()}};
   return g
 }
 const eM=new Map(),bM=new Map(),sM=new Map(),gM=new Map(),rM=new Map(),aM=new Map(),blM=new Map();
@@ -1351,9 +1352,11 @@ function draw(dt){
   camera.position.set(px-c*210*far+rand(-shake,shake)*CALM,125*far+rand(-shake,shake)*CALM,pz-n*210*far+rand(-shake,shake));
   camera.lookAt(px+c*110,0,pz+n*110);
   if(state==='title'){
-    const q=clock*.07;
-    camera.position.set(px+Math.cos(q+2.2)*155,48,pz+Math.sin(q+2.2)*155);
-    camera.lookAt(px,4,pz-45)
+    const q=clock*.07,cx2=px+Math.cos(q+2.2)*155,cz2=pz+Math.sin(q+2.2)*155;
+    const fx=px-cx2,fz=(pz-45)-cz2,fl=Math.hypot(fx,fz)||1;
+    const rx=-fz/fl,rz=fx/fl,sh=W/H<1.55?54:38;
+    camera.position.set(cx2,48,cz2);
+    camera.lookAt(px-rx*sh,4,pz-45-rz*sh)
   }
   for(const [l,f] of starLayers)l.position.copy(camera.position).multiplyScalar(f);
   const dp=dust.geometry.attributes.position;
@@ -2145,7 +2148,7 @@ function coach(){
   const k=coarse,steps=[
   [null,'Watch the map','The green dashed line is your clear route. Your destination is the wormhole at the top. The white arrow is you.'],
   ['joy','Steer',k?'Drag the joystick to fly. Hold it forward for 1.5 seconds (or tap the lock icon) to lock your speed.':'W and S change speed, A and D steer. Keep your white arrow on the green line.'],
-  ['fireBtn','Shoot',k?'Tap HIT to shoot. It aims for you.':'Click, or press J or F, to shoot. It aims for you.'],
+  ['fireBtn','Shoot',k?'Tap the right fire button to shoot. It aims for you.':'Click, or press J or F, to shoot. It aims for you.'],
   ['dashBtn','Power Shot',(k?'Tap POWER once (no need to hold)':'Press Space once')+' when READY for 10 heavy piercing shots. The button dims until its 15s cooldown resets.'],['beamBtn','Hyper Beam',(k?'Tap HYPER BEAM':'Press X')+' to fire a giant cyan laser that clears bullets, rocks, and enemies for 2s (22s cooldown).'],['empBtn','EMP Pulse',(k?'Tap EMP PULSE':'Press Z')+' to wipe all enemy bullets on screen and stun nearby bots (20s cooldown).']];
   let n=0;
   window.coaching=true;
@@ -2936,7 +2939,7 @@ col=1.-exp(-col*1.3);gl_FragColor=vec4(pow(col,vec3(.9)),1.);}`]]){
         if(g.measureText(next).width>w*.88)lines.push(word);
         else lines[lines.length-1]=next
       }
-      lines.forEach((l,k)=>g.fillText(l,w/2,(i<=0?h*.5:h*.8)+k*size*1.4));
+      lines.forEach((l,k)=>g.fillText(l,w/2,(i<=0?h*.5:n===6?h*.905:h*.8)+k*size*1.4));
       if('letterSpacing' in g)g.letterSpacing='0px'
     }
     g.shadowBlur=0;
@@ -4154,9 +4157,9 @@ const PAGES={'How to fly':()=>line('Phone','Joystick: move and steer (hold it fo
   6:makeSphereIcon(planets[6].body.material.map.image,{air:'#4b82ff66'}),
   belt:makeBeltIcon()
 });return facts.map(([n,v,d])=>{
-  if(n==='Asteroid belt')return'<div style="display:flex;gap:14px;align-items:center;margin:12px 0"><i style="flex:0 0 72px;height:58px;border-radius:10px;background:url('+ic.belt+') center/cover"></i><div><b>'+n+'</b><br><small>'+d+'</small></div></div>';
-  if(typeof v==='number')return'<div style="display:flex;gap:14px;align-items:center;margin:12px 0"><i style="flex:0 0 '+(v===4?'80px':'64px')+';height:64px;background:url('+ic[v]+') center/contain no-repeat"></i><div><b>'+n+'</b><br><small>'+d+'</small></div></div>';
-  return'<div style="display:flex;gap:14px;align-items:center;margin:12px 0"><i style="flex:0 0 64px;height:64px;border-radius:50%;background:'+v+'"></i><div><b>'+n+'</b><br><small>'+d+'</small></div></div>';
+  if(n==='Asteroid belt')return'<div style="display:flex;gap:14px;align-items:center;margin:12px 0"><div style="flex:0 0 80px;height:64px;display:flex;align-items:center;justify-content:center"><i style="width:76px;height:58px;border-radius:10px;background:url('+ic.belt+') center/cover;display:block"></i></div><div><b>'+n+'</b><br><small>'+d+'</small></div></div>';
+  if(typeof v==='number')return'<div style="display:flex;gap:14px;align-items:center;margin:12px 0"><div style="flex:0 0 80px;height:64px;display:flex;align-items:center;justify-content:center"><i style="width:'+(v===4?'80px':'64px')+';height:64px;background:url('+ic[v]+') center/contain no-repeat;display:block"></i></div><div><b>'+n+'</b><br><small>'+d+'</small></div></div>';
+  return'<div style="display:flex;gap:14px;align-items:center;margin:12px 0"><div style="flex:0 0 80px;height:64px;display:flex;align-items:center;justify-content:center"><i style="width:64px;height:64px;border-radius:50%;background:'+v+';display:block"></i></div><div><b>'+n+'</b><br><small>'+d+'</small></div></div>';
 }).join('')}};
 document.head.insertAdjacentHTML('beforeend','<style>#title{justify-content:flex-start!important;background:linear-gradient(90deg,#000e,#0009 35%,#0000 70%)!important}#title .panel{background:none;border:0;box-shadow:none;backdrop-filter:none;text-align:left;width:auto;padding:0 0 0 5vw;max-height:100%;overflow:auto}#title .logo{font-size:clamp(34px,9vh,82px);letter-spacing:6px;margin-bottom:2vh}#title .logo br{display:none}.item{display:block;background:none;border:0;border-left:3px solid transparent;color:#c9d4ea;font:600 clamp(15px,3.6vh,22px) FSTitle,sans-serif;letter-spacing:4px;text-transform:uppercase;padding:1.1vh 16px;cursor:pointer}.item:hover,.item:focus{color:#fff;border-color:#ffd45a;background:linear-gradient(90deg,#ffd45a22,#0000)}.xplabel span:last-child{display:none}</style>');
 $('title').innerHTML='<div class="panel"><h1 class="logo">FIRST SIGNAL</h1><div class="bestline">BEST SCORE <strong id="titleBest">0</strong></div><button class="item" id="play">Start game</button>'+Object.keys(PAGES).map(n=>'<button class="item page">'+n+'</button>').join('')+'</div>';showBest();{
@@ -4914,8 +4917,59 @@ let cabinImg=null;function cabinArt(){
   g.fillRect(0,0,1200,675);
   return cabinImg=c
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(resize,300)});
-canvas.addEventListener('webglcontextlost',ev=>{ev.preventDefault();if(state==='play')setState('pause');const o=document.createElement('button');o.textContent='Restoring graphics… tap to reload if this stays.';canvas.addEventListener('webglcontextrestored',()=>{o.remove();resize()},{once:true});o.style.cssText='position:fixed;inset:0;width:100%;z-index:300;border:0;background:#05060c;color:#fff;font:400 14px FSTitle,sans-serif';o.onclick=()=>location.reload();document.body.appendChild(o)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){setTimeout(resize,300);setTimeout(refreshTextures,160);setTimeout(refreshTextures,520)}});
+function canvasBlank(cv){
+  try{
+    if(!cv||!cv.width||!cv.height||!cv.getContext)return true;
+    const ctx2=cv.getContext('2d'),w=cv.width,h=cv.height;
+    let sum=0;
+    for(const [fx,fy] of [[.5,.5],[.25,.25],[.75,.25],[.25,.75],[.75,.75]]){
+      const d=ctx2.getImageData((w*fx)|0,(h*fy)|0,1,1).data;
+      sum+=d[0]+d[1]+d[2]+d[3];
+    }
+    return sum===0;
+  }catch(_){return false}
+}
+function refreshTextures(){
+  try{
+    for(const o of planets){
+      const m=o.body?.material;
+      if(!m)continue;
+      if(canvasBlank(m.map?.image)){
+        const nt=surface(o.name);
+        if(o.name==='EARTH'){
+          const c=nt.image,q=c.getContext('2d');
+          q.globalCompositeOperation='multiply';q.fillStyle='#7c869c';q.fillRect(0,0,c.width,c.height);q.globalCompositeOperation='source-over';
+        }
+        m.map?.dispose?.();
+        m.map=o.tex=nt;
+        if(typeof _pImg!=='undefined')delete _pImg[o.name];
+      }
+      if(m.map)m.map.needsUpdate=true;
+      m.needsUpdate=true;
+    }
+    if(typeof clouds!=='undefined'&&clouds?.material){
+      if(canvasBlank(clouds.material.map?.image)){
+        clouds.material.map?.dispose?.();
+        clouds.material.map=cloudTex();
+        if(typeof _cloudImg!=='undefined')_cloudImg=null;
+      }
+      if(clouds.material.map)clouds.material.map.needsUpdate=true;
+      clouds.material.needsUpdate=true;
+    }
+    if(typeof rockTex!=='undefined'&&rockTex)rockTex.needsUpdate=true;
+    if(typeof rockMat!=='undefined'&&rockMat)rockMat.needsUpdate=true;
+    scene.traverse(obj=>{
+      const ms=Array.isArray(obj.material)?obj.material:obj.material?[obj.material]:[];
+      for(const m of ms){
+        for(const k of ['map','bumpMap','emissiveMap','alphaMap','normalMap','roughnessMap'])if(m[k])m[k].needsUpdate=true;
+        m.needsUpdate=true;
+      }
+    });
+    if(typeof renderer!=='undefined'&&renderer)renderer.render(scene,camera);
+  }catch(_){}
+}
+canvas.addEventListener('webglcontextlost',ev=>{ev.preventDefault();if(state==='play')setState('pause');const o=document.createElement('button');o.textContent='Restoring graphics… tap to reload if this stays.';canvas.addEventListener('webglcontextrestored',()=>{o.remove();resize();refreshTextures()},{once:true});o.style.cssText='position:fixed;inset:0;width:100%;z-index:300;border:0;background:#05060c;color:#fff;font:400 14px FSTitle,sans-serif';o.onclick=()=>location.reload();document.body.appendChild(o)});
 function praise(t,sub,kind='warden'){
   document.querySelectorAll('.fsPraise').forEach(x=>x.remove());
   const o=document.createElement('div');
@@ -6305,7 +6359,7 @@ fireBtn.addEventListener('pointerup',fireEnd);fireBtn.addEventListener('pointerc
 if(matchMedia('(pointer:coarse)').matches){
   fireBtn.innerHTML='<svg viewBox="0 0 48 48" width="56%" height="56%" fill="#fff" style="pointer-events:none"><path d="M10 40V20q4-12 8 0v20zM20 40V14q4-12 8 0v26zM30 40V20q4-12 8 0v20z"/></svg>';
   fireBtn.style.cssText+=';width:96px;height:96px;border:3px solid #ffffffaa;background:radial-gradient(circle,#ffffff30,#00000070);box-shadow:0 0 0 7px #ffffff1c;touch-action:none';
-  for(const [k,v] of [['left','calc(env(safe-area-inset-left, 0px) + 104px)'],['right','auto'],['bottom','calc(env(safe-area-inset-bottom, 0px) + 150px)'],['top','auto'],['width','min(64px,18vh)'],['height','min(64px,18vh)']])fireBtn.style.setProperty(k,v,'important');
+  for(const [k,v] of [['left','auto'],['right','calc(env(safe-area-inset-right, 0px) + 10px)'],['bottom','calc(env(safe-area-inset-bottom, 0px) + 16px)'],['top','auto'],['width','min(74px,21vh)'],['height','min(74px,21vh)'],['transform','none']])fireBtn.style.setProperty(k,v,'important');
   fireBtn.addEventListener('pointerleave',fireEnd);
   fireBtn.addEventListener('lostpointercapture',fireEnd)
 }
@@ -6378,18 +6432,7 @@ if(matchMedia('(pointer:coarse)').matches){
     }},1500)
   }else stop()});
   for(const n of ['pointerup','pointercancel','lostpointercapture'])joyEl.addEventListener(n,()=>{stop();joy.active=false;joy.x=joy.y=0;nub.style.transform=''});
-  // second shoot button on the right, so one thumb moves while the other fires
-  const b2=fireBtn.cloneNode(true);
-  b2.id='fireBtn2';
-  put(b2,{left:'auto',right:'calc(env(safe-area-inset-right, 0px) + 10px)',bottom:'calc(env(safe-area-inset-bottom, 0px) + 16px)',width:'min(74px,21vh)',height:'min(74px,21vh)',transform:'none'});
-  b2.style.removeProperty('transform');
-  fireBtn.after(b2);
-  const end2=()=>{
-    firing=false;
-    b2.classList.remove('active','held')
-  };
-  b2.addEventListener('pointerdown',e=>{e.preventDefault();unlock();firing=true;b2.classList.add('active','held')});
-  for(const n of ['pointerup','pointercancel','pointerleave','lostpointercapture'])b2.addEventListener(n,end2)
+  // Single main shoot button sits on the right (#fireBtn) so left thumb steers and right thumb fires.
 }
 })();
 </script>
@@ -6502,7 +6545,7 @@ body #modePick .back{font-family:inherit;background:none;border:0;color:#9fb0d0;
 @media(pointer:coarse){.fsPraise.boss{animation:none!important;box-shadow:0 0 24px #ffd45a66,inset 0 0 18px #50f5ff26}.fsPraise.boss .fpTitle{filter:drop-shadow(0 0 10px #ffd45a99)}.fsPraise.warden .fpTitle{filter:drop-shadow(0 0 8px #ffae2b88)}}
 </style>
 <style>html,body,body *,select,option,input,textarea,button,kbd,em,small,b,strong{font-family:FSTitle,sans-serif!important}
-.fsPage{width:min(540px,94vw)!important;max-height:92vh!important;box-sizing:border-box;border-radius:6px 24px!important;border:1px solid #9fd8ff66!important;background:linear-gradient(165deg,#0d1934f5,#050916fa)!important;box-shadow:0 0 60px #2b6fd044,inset 0 1px #ffffff22!important}.fsPage h2{font-size:clamp(16px,3.2vw,22px)!important;letter-spacing:.22em!important;text-transform:uppercase;background:linear-gradient(#fff,#e8f1ff 48%,#8fa6cc 54%,#f4f8ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 12px #6fb6ff88);margin:0 0 12px!important}.fsPage p{font-size:11.5px!important;line-height:1.7!important;letter-spacing:.04em!important;color:#dce8ff!important}.fsPage p b{letter-spacing:.14em!important;text-transform:uppercase;font-size:10.5px!important}.fsPage small{font-size:10.5px!important;line-height:1.6!important;color:#b9cbe8!important}.fsPage .primary{margin-top:10px;letter-spacing:.2em!important}
+.fsPage{width:min(540px,94vw)!important;max-height:92vh!important;box-sizing:border-box;border-radius:6px 24px!important;border:1px solid #9fd8ff66!important;background:linear-gradient(165deg,#0d1934f5,#050916fa)!important;box-shadow:0 0 60px #2b6fd044,inset 0 1px #ffffff22!important;scrollbar-width:thin;scrollbar-color:#50f5ff66 #08122866}.fsPage::-webkit-scrollbar{width:6px}.fsPage::-webkit-scrollbar-track{background:#08122844;border-radius:6px}.fsPage::-webkit-scrollbar-thumb{background:#50f5ff55;border-radius:6px}.fsPage::-webkit-scrollbar-thumb:hover{background:#50f5ff99}.fsPage h2{font-size:clamp(16px,3.2vw,22px)!important;letter-spacing:.22em!important;text-transform:uppercase;background:linear-gradient(#fff,#e8f1ff 48%,#8fa6cc 54%,#f4f8ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 12px #6fb6ff88);margin:0 0 12px!important}.fsPage p{font-size:11.5px!important;line-height:1.7!important;letter-spacing:.04em!important;color:#dce8ff!important}.fsPage p b{letter-spacing:.14em!important;text-transform:uppercase;font-size:10.5px!important}.fsPage small{font-size:10.5px!important;line-height:1.6!important;color:#b9cbe8!important}.fsPage .primary{margin-top:10px;letter-spacing:.2em!important}
 .overlay .panel{border:1px solid #50f5ff55;box-shadow:0 0 32px #2fb8ff2e,inset 0 0 24px #2fb8ff14}
 .overlay h2{color:#eef6ff;letter-spacing:3px;text-shadow:0 0 14px #5fc4ff88}
 button{letter-spacing:1px}
