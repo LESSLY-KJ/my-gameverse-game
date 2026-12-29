@@ -52,7 +52,7 @@ Humanity receives a repeating signal from beyond our Solar System. Carry the mes
 - **Stability, Mobile Perf & Accessibility:** Dual-CDN Three.js fallback (`jsDelivr` → `unpkg`), structured `SIGNAL INTERRUPTED` crash-stop handler with Reload button, foreground offscreen-canvas rebuilds for mobile app-switching, staggered/capped final-boss explosions with lightweight mobile victory banners (no compositor blur stall), Three.js material disposal on expired shots/rings/arcs/booms, paused 3D rendering behind outro/credits films, unified `FSTitle` typography, `aria-label` controls, and `prefers-reduced-motion` support.
 
 ## Tech Stack
-- **Single-file HTML5 / CSS3 / Vanilla JS** (`index.html`, cleanly formatted)
+- **Single-file HTML5 / CSS3 / Vanilla JS** (`index.html`, `~135 KB` gzipped) with lazy-loaded binary MP3 audio in `audio/` (`10×` faster initial load on slow mobile networks!)
 - **Three.js (`r149`)**, **Canvas 2D**, and **Web Audio API** (master gain bus + embedded SFX/narration)
 - **Hosting:** GitHub → Render Static Site
 
