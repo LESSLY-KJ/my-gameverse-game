@@ -49,14 +49,15 @@ function resize(){
   D=Math.min(matchMedia('(pointer:coarse)').matches?1.1:Math.min(innerWidth,innerHeight)<650?1.25:1.75,devicePixelRatio||1);
   W=innerWidth;
   H=innerHeight;
+  if(W<64||H<64)return;
   renderer.setPixelRatio(D);
   renderer.setSize(W,H,false);
-  fx.width=W*D;
-  fx.height=H*D;
+  fx.width=Math.round(W*D);
+  fx.height=Math.round(H*D);
   camera.aspect=W/H;
   camera.updateProjectionMatrix()
 }
-addEventListener('resize',resize);resize();
+addEventListener('resize',resize);addEventListener('orientationchange',()=>{setTimeout(resize,120);setTimeout(resize,420)});resize();
 const TAU=Math.PI*2,rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let audio=null,master=null,volLevel=(()=>{try{
   const v=parseFloat(localStorage.getItem('firstsignal_vol'));
@@ -1338,6 +1339,7 @@ function screen(x,y,z){
   return v.z<1?[(v.x+1)*W/2,(1-v.y)*H/2]:null
 }
 function draw(dt){
+  if(innerWidth>=64&&innerHeight>=64&&(Math.abs(innerWidth-W)>2||Math.abs(innerHeight-H)>2||canvas.width<W*D*.85))resize();
   if(state!=='pause'&&state!=='upgrade')clock+=dt;
   const p=player,k=1-Math.pow(.002,dt),px=wx(p.x),pz=wx(p.y),bob=Math.sin(clock*2.2)*4;
   if(p.hitJolt>0)p.hitJolt=Math.max(0,p.hitJolt-dt*1.9);
