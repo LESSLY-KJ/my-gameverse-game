@@ -10,7 +10,7 @@ Humanity receives a repeating signal from beyond our Solar System. Carry the mes
 
 ## Features
 - **3D Solar System Voyage:** Procedurally painted planets with Earth's translucent cloud layer, Saturn's rings, cratered procedural asteroids, a black hole gravity well, nebula clouds, and a wormhole destination.
-- **Cinematic Intro, Defeat & Outro:** Animated story sequences with embedded male narration, SFX, themed loading screen, and `A GAME BY LESSLY KJ` credits.
+- **Cinematic Intro, Defeat & Outro:** Fully procedural **Deep-Space Observatory Lab** with overhead signal monitors, commercial-style **2D microchip reveal** (`FS-01` pulsing PCB traces), seamless Earth-launch-to-space transition, **imaginary alien exoplanet** arrival (bioluminescent oceans, auroras, icy ring), upgraded **Solar System hologram** (reusing real procedural planet textures, glowing orange Sun, darker Earth), calm alien close-up, embedded `en-GB-RyanNeural` male narration & SFX, themed loading screen, and `FSTitle`-styled `A GAME BY LESSLY KJ` / `FIRST LIGHT` credits.
 - **3 Active Combat Abilities:**
   - **Power Shot** — 10 heavy piercing shots on tap (`15s` cooldown)
   - **Hyper Beam** — 2-second clearing laser (`22s` cooldown)
@@ -18,7 +18,8 @@ Humanity receives a repeating signal from beyond our Solar System. Carry the mes
 - **4 Timed Powers & 7 Permanent Ship Upgrades:**
   - Timed: **BOOST** (`1.75×` speed for `10s`), **HEAL** (`+30%`), **SHIELD** (`100%` protection with flash/ping feedback), **TRIPLE** shot.
   - Permanent 3D ship modules: Triple Shot, Orbital Blades, Chain Lightning, Rapid Fire, Magnet & Speed, Piercing Bolts, and Nano Repair.
-- **Mid-Route Risk-Reward Systems:** Planet gravity slingshots & bonus warp rings (`1.5×` speed burst + `-3s` cooldown cut, randomized X offset per run), close-dodge **Graze / Overdrive (`1.7×` fire rate)**, **Gold Supply Drone**, and **5 Medals** with `★ NEW` unlock badges.
+- **Mid-Route Risk-Reward Systems:** Planet gravity slingshots & bonus warp rings (`1.5×` speed burst + `-3s` cooldown cut, randomized X offset per run), close-dodge **Graze / Overdrive (`1.7×` fire rate)**, **Gold Supply Drone** (shoot with auto-homing bolts or fly through to catch for `+750`, `+50%` HP & `-5s` cooldown cut), and an **AAA Medals Trophy Vault** (`15` difficulty-tiered medals with custom SVG crests, white lock icons, and `★ NEW` badges).
+- **Rich Menu & Science Info:** Expanded **Your mission** and **Real or fiction** pages (honestly describing Web Audio planetary sonification inspired by Voyager, Juno & Chandra), plus lazily rendered **3D orthographic Info planet icons** (no polar stretching), glowing spotless orange Sun, and procedural Asteroid Belt.
 - **Difficulty Modes & Double-Puzzle Repairs:**
   - **Easy** — `2` repairs (`2` puzzles each, `100%` HP recovery), `1×` score
   - **Medium** — `1` repair (`2` puzzles, `100%` HP recovery), `1.5×` score
@@ -48,7 +49,7 @@ Humanity receives a repeating signal from beyond our Solar System. Carry the mes
 ## Engineering & Collision Safety
 - **Swept Collisions (`pathDist` & `relDist`):** Player bullets, enemy shots, Gold Supply Drone hits, asteroids vs player, and enemies vs player all use frame-swept segment checks (including relative-motion sweeping) to prevent tunneling at high speed or low FPS.
 - **Realistic Hitboxes & Cover:** Planet spheres block both player and enemy shots for tactical cover (while Saturn's translucent rings remain shoot-through). Player hitbox scales with visual ship evolution (`r = 36 / 42 / 47 / 52`).
-- **Stability & Accessibility:** Dual-CDN Three.js fallback (`jsDelivr` → `unpkg`), structured `SIGNAL INTERRUPTED` crash-stop handler with Reload button, foreground offscreen-canvas rebuilds for mobile app-switching, Three.js material disposal on expired shots/rings/arcs/booms, paused 3D rendering behind outro/credits films, `aria-label` controls, and `prefers-reduced-motion` support.
+- **Stability, Mobile Perf & Accessibility:** Dual-CDN Three.js fallback (`jsDelivr` → `unpkg`), structured `SIGNAL INTERRUPTED` crash-stop handler with Reload button, foreground offscreen-canvas rebuilds for mobile app-switching, staggered/capped final-boss explosions with lightweight mobile victory banners (no compositor blur stall), Three.js material disposal on expired shots/rings/arcs/booms, paused 3D rendering behind outro/credits films, unified `FSTitle` typography, `aria-label` controls, and `prefers-reduced-motion` support.
 
 ## Tech Stack
 - **Single-file HTML5 / CSS3 / Vanilla JS** (`index.html`, cleanly formatted)
