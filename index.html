@@ -688,7 +688,7 @@ function axis(p,n){
   return(p.some(k=>keys.has(k))?1:0)-(n.some(k=>keys.has(k))?1:0)
 }
 let aimOff=0;function moveVector(){
-  const turn=clamp(axis(['d','arrowright'],['a','arrowleft'])+joy.x,-1,1),th=lockUp&&(keys.has('s')||keys.has('arrowdown')||joy.y>.4)?-1:clamp(axis(['w','arrowup'],['s','arrowdown'])-joy.y,-1,1),side=axis(['e'],['q']),c=Math.cos(player.heading),n=Math.sin(player.heading),f=th<0?th*.45:th;
+  const turn=clamp(axis(['d','arrowright'],['a','arrowleft'])+joy.x,-1,1),th=lockUp&&(keys.has('s')||keys.has('arrowdown')||(joy.y>.72&&Math.abs(joy.x)<.45))?-1:clamp(axis(['w','arrowup'],['s','arrowdown'])-joy.y,-1,1),side=axis(['e'],['q']),c=Math.cos(player.heading),n=Math.sin(player.heading),f=th<0?th*.45:th;
   let x=c*f-n*side,y=n*f+c*side;
   const l=Math.hypot(x,y);
   if(l>1){
@@ -805,7 +805,7 @@ function update(dt){
   player.thrust=m.th;
   {
     const B=bossNow();
-    player.heading=B?Math.atan2(B.y-player.y,B.x-player.x):clamp(player.heading+m.turn*2.6*dt,-2.9,-.25)
+    player.heading=B?Math.atan2(B.y-player.y,B.x-player.x):clamp(player.heading+m.turn*(lockUp?3.25:2.6)*dt,-2.9,-.25)
   }
   {
     const ox=player.x,oy=player.y;
@@ -837,10 +837,10 @@ function update(dt){
   if(!bossNow()&&!player.bossDead&&elapsed>2){
     player.miniT=(player.miniT??1)-dt;
     if(player.miniT<=0){
-      const early=(Y0-player.y)/L<.5,cap=early?(mode==='easy'?7:mode==='hard'?12:10):(mode==='easy'?4:6);
-      player.miniT=early?1.8:3.5;
+      const early=(Y0-player.y)/L<.5,cap=early?(mode==='easy'?5:mode==='hard'?9:8):(mode==='easy'?3:5);
+      player.miniT=early?2.4:4.5;
       const room=cap-entities.filter(q=>q.type==='mini').length;
-      for(let i=0;i<Math.min(early?3:2,room);i++)spawn('mini')
+      for(let i=0;i<Math.min(early&&mode!=='easy'?3:2,room);i++)spawn('mini')
     }
   }
   {
@@ -1885,8 +1885,9 @@ function journey(dt,m,speed){
   if(prog>.6&&!player._outroPre&&audio){player._outroPre=1;for(const n of ['voice_warp','voice_land','voiceo1','voiceo2','voiceo3','voiceo4','voiceo5','voiceo6','voiceo7'])load(n)}
   rockT-=dt;
   if(rockT<=0&&prog<.93){
-    rockT=belt?.2:1.6;
-    rocks.push({x:clamp(player.x+rand(-600,600),40,AW-40),y:player.y-rand(800,1200),r:rand(14,belt?48:30),vx:rand(-25,25)})
+    rockT=belt?.32:2.1;
+    const off=Math.random()<.75?(Math.random()<.5?-1:1)*rand(240,720):rand(-140,140);
+    rocks.push({x:clamp(player.x+off,40,AW-40),y:player.y-rand(820,1220),r:rand(14,belt?46:28),vx:rand(-18,18)})
   }
   for(const k of rocks){
     k.px=k.x;
@@ -6380,7 +6381,8 @@ $('restart').onclick=()=>chooseMode(true);$('resume').onclick=()=>setState('play
 $('dashBtn').addEventListener('pointerdown',e=>{e.preventDefault();unlock();powerShot()});$('beamBtn').addEventListener('pointerdown',e=>{e.preventDefault();unlock();hyperBeam()});$('empBtn').addEventListener('pointerdown',e=>{e.preventDefault();unlock();empShock()});$('dkPow').addEventListener('pointerdown',e=>{e.preventDefault();unlock();powerShot()});$('dkBeam').addEventListener('pointerdown',e=>{e.preventDefault();unlock();hyperBeam()});$('dkEmp').addEventListener('pointerdown',e=>{e.preventDefault();unlock();empShock()});
 const joyEl=$('joy'),nub=$('nub');function joyMove(e){
   const r=joyEl.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),max=38,mul=len>max?max/len:1;
-  joy.x=dx*mul/max;
+  const rawX=dx*mul/max;
+  joy.x=lockUp&&Math.abs(rawX)>.1?clamp(rawX*1.35,-1,1):rawX;
   joy.y=dy*mul/max;
   nub.style.transform='translate('+dx*mul+'px,'+dy*mul+'px)'
 }
