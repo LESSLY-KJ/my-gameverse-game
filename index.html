@@ -3093,7 +3093,7 @@ const stopPlace=name=>{
     q.g.disconnect()
   }catch(e){}},450)
 };
-function place(name,level,out){
+function place(name,level,out,pan=0){
   if(!audio)return;
   if(level<=.015){
     stopPlace(name);
@@ -3106,10 +3106,11 @@ function place(name,level,out){
     q=null
   }
   if(!q){
-    const g=audio.createGain(),nodes=[];
+    const g=audio.createGain(),nodes=[],panner=audio.createStereoPanner?audio.createStereoPanner():null;
     g.gain.value=0;
-    g.connect(loud());
-    q=snd[name]={g,real:!!files[name],nodes,lv:-1};
+    if(panner){panner.pan.value=clamp(pan,-1,1);g.connect(panner);panner.connect(loud())}
+    else g.connect(loud());
+    q=snd[name]={g,panner,real:!!files[name],nodes,lv:-1};
     if(q.real){
       const n=audio.createBufferSource();
       n.buffer=files[name];
@@ -3139,6 +3140,7 @@ function place(name,level,out){
       }
     }
   }
+  if(q.panner)q.panner.pan.setTargetAtTime(clamp(pan,-1,1),audio.currentTime,.25);
   if(Math.abs(q.lv-level)>.03){
     q.lv=level;
     q.g.gain.setTargetAtTime(level*(q.real?1.4:1.15),audio.currentTime,.3)
@@ -3161,7 +3163,7 @@ let waT=0;function worldAudio(){
     const nm=o.name.toLowerCase();
     place(nm,nm===bestN?bestV*1.1:0)
   }
-  place('blackhole',on?gloom*1.9:0)
+  place('blackhole',on?gloom*2.1:0,null,clamp(.65+.3*(player.x/AW),.65,.95))
 }
 // Fire explosions
 let booms=[];const boomMap=new Map();
