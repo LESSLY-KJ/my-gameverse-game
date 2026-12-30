@@ -1865,7 +1865,8 @@ function journey(dt,m,speed){
         player.x+=side*115*k*dt
       }
     }
-    if(d<o.r+player.r+6){
+    // Sweep the ship path so a fast frame cannot tunnel through a planet.
+    if(pathDist(o,player)<o.r+player.r+6){
       const nx=-dx/d,ny=-dy/d;
       player.x=o.x+nx*(o.r+player.r+36);
       player.y=o.y+ny*(o.r+player.r+36);
@@ -6352,6 +6353,15 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowd
   else if(state==='pause')setState('play')
 }
 if(k==='m')toggleMute();if(state==='upgrade'&&['1','2','3'].includes(k))$('cards').children[+k-1]?.click()});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>{keys.clear();mouseFire=false;firing=false});
+// Pause while backgrounded because browsers throttle animation frames.
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    keys.clear();
+    mouseFire=false;
+    firing=false;
+    if(state==='play')setState('pause')
+  }
+});
 canvas.addEventListener('pointerdown',e=>{if(state==='play'&&e.pointerType==='mouse'&&e.button===0){
   unlock();
   mouseFire=true
