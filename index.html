@@ -4,6 +4,8 @@
 <meta property="og:title" content="FIRST SIGNAL"><meta property="og:description" content="Carry humanity’s first message past the planets and through a wormhole in this 3D space game by Lessly KJ."><meta property="og:type" content="website">
 <meta property="og:url" content="https://first-signal-7gz5.onrender.com/"><meta property="og:image" content="https://first-signal-7gz5.onrender.com/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://first-signal-7gz5.onrender.com/preview.jpg"><meta name="twitter:card" content="summary_large_image">
 <script>window.SFX={"voice2":"audio/voice2.mp3","voice3":"audio/voice3.mp3","voice4":"audio/voice4.mp3","voice5":"audio/voice5.mp3","voice6":"audio/voice6.mp3","voice7":"audio/voice7.mp3","voice_boom":"audio/voice_boom.mp3","voice_boom_big":"audio/voice_boom_big.mp3","voice_drone":"audio/voice_drone.mp3","voice_efire":"audio/voice_efire.mp3","voice_fire":"audio/voice_fire.mp3","voice_grav":"audio/voice_grav.mp3","voice_land":"audio/voice_land.mp3","voice_menu":"audio/voice_menu.mp3","voice_power":"audio/voice_power.mp3","voice_s2":"audio/voice_s2.mp3","voice_s3":"audio/voice_s3.mp3","voice_s4":"audio/voice_s4.mp3","voice_s5":"audio/voice_s5.mp3","voice_s6":"audio/voice_s6.mp3","voice_taunt":"audio/voice_taunt.mp3","voice_title":"audio/voice_title.mp3","voice_warp":"audio/voice_warp.mp3","voiceo1":"audio/voiceo1.mp3","voiceo2":"audio/voiceo2.mp3","voiceo3":"audio/voiceo3.mp3","voiceo4":"audio/voiceo4.mp3","voiceo5":"audio/voiceo5.mp3","voiceo6":"audio/voiceo6.mp3","voiceo7":"audio/voiceo7.mp3"};window.VOICE=window.SFX;</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1X86QG3SFX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1X86QG3SFX');window.track=(e,p)=>{try{gtag('event',e,p||{})}catch(_){}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070914">
@@ -286,6 +288,7 @@ function start(){
   load('voice_taunt');
   bgm(false);
   reset();
+  window.track?.('game_start',{difficulty:mode});
   setLock(false);
   setState('play')
 }
@@ -1122,7 +1125,8 @@ function gameOver(clear){
   document.querySelector('#over .medals')?.remove();
   $('restart').insertAdjacentHTML('beforebegin',medalHtml(clear));
   $('finalKills').textContent=kills;
-  $('newbest').style.display=isNew?'block':'none'
+  $('newbest').style.display=isNew?'block':'none';
+  if(!clear)window.track?.('game_over',{difficulty:mode,score:shownScore(),route_pct:Math.round(clamp((Y0-player.y)/L,0,1)*100)})
 }
 const basic=(c,o={})=>new T.MeshBasicMaterial({color:c,...o}),lit=(c,e,i=.6)=>new T.MeshStandardMaterial({color:c,emissive:e,emissiveIntensity:i,metalness:.6,roughness:.35,flatShading:true}),add={transparent:true,blending:T.AdditiveBlending,depthWrite:false};
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.25,'#fff8');r.addColorStop(1,'#fff0');g.fillStyle=r;g.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
@@ -1921,6 +1925,7 @@ function win(){
   document.querySelector('#over h2').textContent='Message delivered';
   document.querySelector('#over .hint').textContent='In that moment, they understand — they are not alone.';
   sound('level');
+  window.track?.('game_win',{difficulty:mode,score:shownScore(),clear_time:Math.round(elapsed)});
   ending()
 }
 function space(dt){
