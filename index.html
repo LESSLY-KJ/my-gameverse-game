@@ -5011,7 +5011,7 @@ function portal(x,y){
 }
 function midStep(pr){
   player.midAt??=.2+Math.random()*.15;
-  player.mid2At??=.45+Math.random()*.15;
+  player.mid2At??=.45+Math.random()*.2;
   const w=entities.find(e=>e.type==='warden');
   const clearSat=e=>{
     const s=planets.find(o=>o.name==='SATURN');
