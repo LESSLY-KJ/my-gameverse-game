@@ -1,6 +1,6 @@
 ﻿# FIRST SIGNAL
 
-A 3D *Interstellar*-inspired space survival and voyage game built with Three.js in a single self-contained HTML file.
+A 3D sci-fi space survival and voyage game built with Three.js and Web Audio.
 
 **Play Live:** https://first-signal-7gz5.onrender.com/  
 **A game by:** Lessly KJ (GAMEVERSE AI — Sri Ramakrishna College of Arts & Science)
