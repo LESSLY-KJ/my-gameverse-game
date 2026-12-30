@@ -5011,7 +5011,7 @@ function portal(x,y){
 }
 function midStep(pr){
   player.midAt??=.2+Math.random()*.15;
-  player.mid2At??=.55+Math.random()*.15;
+  player.mid2At??=.45+Math.random()*.15;
   const w=entities.find(e=>e.type==='warden');
   const clearSat=e=>{
     const s=planets.find(o=>o.name==='SATURN');
@@ -5031,6 +5031,7 @@ function midStep(pr){
   }
   else if(player.mid===1&&w&&(w.hp<=w.max*.65+.001||pr>.5)){
     player.mid=2;
+    if(player.mid2At<pr+.05)player.mid2At=pr+.05;
     portal(w.x,w.y);
     w.hp=0;
     entities=entities.filter(e=>e!==w);
