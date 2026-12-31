@@ -9,7 +9,7 @@ A 3D sci-fi space survival and voyage game built with Three.js and Web Audio.
 Humanity receives a repeating signal from beyond our Solar System. Carry the message chip past Earth, the Moon, Mars, Jupiter, Saturn, Uranus, Neptune, and a supermassive black hole—fighting through hostile bot fleets, **The Warden** gunship, the **Alien Mothership**, and its **Ultra Mothership** second form—to reach the wormhole and deliver humanity's first signal.
 
 ## Features
-- **3D Solar System Voyage:** Procedurally painted planets with Earth's translucent cloud layer, Saturn's rings, cratered procedural asteroids, a black hole gravity well, nebula clouds, and a wormhole destination.
+- **3D Solar System Voyage:** Procedurally painted planets with Earth's translucent cloud layer, Saturn's rings, cratered procedural asteroids, a black hole gravity well with the real **NASA Chandra Perseus Cluster** black-hole sonification (`audio/blackhole.mp3`, credit: NASA/CXC/SAO/SYSTEM Sounds), nebula clouds, and a wormhole destination.
 - **Cinematic Intro, Defeat & Outro:** Fully procedural **Deep-Space Observatory Lab** with overhead signal monitors, commercial-style **2D microchip reveal** (`FS-01` pulsing PCB traces), seamless Earth-launch-to-space transition, **imaginary alien exoplanet** arrival (bioluminescent oceans, auroras, icy ring), upgraded **Solar System hologram** (reusing real procedural planet textures, glowing orange Sun, darker Earth), calm alien close-up, embedded `en-GB-RyanNeural` male narration & SFX, themed loading screen, and `FSTitle`-styled `A GAME BY LESSLY KJ` / `FIRST LIGHT` credits.
 - **3 Active Combat Abilities:**
   - **Power Shot** — 10 heavy piercing shots on tap (`15s` cooldown)
@@ -19,7 +19,7 @@ Humanity receives a repeating signal from beyond our Solar System. Carry the mes
   - Timed: **BOOST** (`1.75×` speed for `10s`), **HEAL** (`+30%`), **SHIELD** (`100%` protection with flash/ping feedback), **TRIPLE** shot.
   - Permanent 3D ship modules: Triple Shot, Orbital Blades, Chain Lightning, Rapid Fire, Magnet & Speed, Piercing Bolts, and Nano Repair.
 - **Mid-Route Risk-Reward Systems:** Planet gravity slingshots & bonus warp rings (`1.5×` speed burst + `-3s` cooldown cut, randomized X offset per run), close-dodge **Graze / Overdrive (`1.7×` fire rate)**, **Gold Supply Drone** (shoot with auto-homing bolts or fly through to catch for `+750`, `+50%` HP & `-5s` cooldown cut), and an **AAA Medals Trophy Vault** (`15` difficulty-tiered medals with custom SVG crests, white lock icons, and `★ NEW` badges).
-- **Rich Menu & Science Info:** Expanded **Your mission** and **Real or fiction** pages (honestly describing Web Audio planetary sonification inspired by Voyager, Juno & Chandra), plus lazily rendered **3D orthographic Info planet icons** (no polar stretching), glowing spotless orange Sun, and procedural Asteroid Belt.
+- **Rich Menu & Science Info:** Expanded **Your mission** and **Real or fiction** pages (crediting the real NASA/CXC/SAO/SYSTEM Sounds Perseus Cluster black-hole sonification alongside synthesized Voyager/Juno-inspired planetary hums), plus lazily rendered **3D orthographic Info planet icons** (no polar stretching), glowing spotless orange Sun, and procedural Asteroid Belt.
 - **Difficulty Modes & Double-Puzzle Repairs:**
   - **Easy** — `2` repairs (`2` puzzles each, `100%` HP recovery), `1×` score
   - **Medium** — `1` repair (`2` puzzles, `100%` HP recovery), `1.5×` score
